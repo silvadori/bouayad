@@ -166,8 +166,8 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
         {/* Header */}
         <div className="flex items-center justify-between border-b border-stone-200 dark:border-[#332c24] pb-4 mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#8B1E1E] dark:bg-[#701515] text-amber-300 flex items-center justify-center shadow-xs shrink-0">
-              <Bell className="w-5 h-5 animate-wiggle" />
+            <div className="w-10 h-10 rounded-xl bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] flex items-center justify-center shadow-xs shrink-0 border border-[#c29b57]/40">
+              <Bell className="w-5 h-5" />
             </div>
             <div>
               <h2 id="modal-notification-title" className="font-bold text-lg sm:text-xl text-stone-900 dark:text-stone-100 leading-tight">
@@ -247,7 +247,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
               aria-checked={settings.enabled}
               onClick={handleToggleEnable}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                settings.enabled ? 'bg-[#8B1E1E]' : 'bg-stone-300 dark:bg-stone-700'
+                settings.enabled ? 'bg-[#2c2b29] dark:bg-[#c29b57]' : 'bg-stone-300 dark:bg-stone-700'
               }`}
             >
               <span
@@ -264,7 +264,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
           }`}>
             <div className="flex items-center justify-between">
               <label htmlFor="wisdom-time-input" className="font-bold text-sm text-stone-900 dark:text-stone-100 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#8B1E1E] dark:text-amber-400" />
+                <Clock className="w-4 h-4 text-[#9c793b] dark:text-[#f3d692]" />
                 <span>وقت إرسال الإشعار اليومي</span>
               </label>
               
@@ -276,7 +276,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
                   value={settings.time}
                   disabled={!settings.enabled}
                   onChange={(e) => handleTimeChange(e.target.value)}
-                  className="px-2.5 py-1 text-sm font-mono font-bold bg-white dark:bg-[#1a1714] text-stone-900 dark:text-stone-100 border border-stone-300 dark:border-[#3d362e] rounded-lg shadow-2xs focus:ring-1 focus:ring-[#8B1E1E] dark:focus:ring-amber-400 disabled:opacity-50 cursor-pointer"
+                  className="px-2.5 py-1 text-sm font-mono font-bold bg-white dark:bg-[#1a1714] text-stone-900 dark:text-stone-100 border border-[#cbb794] dark:border-[#3d362e] rounded-lg shadow-2xs focus:ring-1 focus:ring-[#c29b57] dark:focus:ring-[#f3d692] disabled:opacity-50 cursor-pointer"
                 />
               </div>
             </div>
@@ -295,7 +295,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
                     onClick={() => handleTimeChange(preset.time)}
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold text-center transition-all cursor-pointer ${
                       settings.time === preset.time
-                        ? 'bg-[#8B1E1E] text-white shadow-xs'
+                        ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] border border-[#c29b57]/50 shadow-xs'
                         : 'bg-white dark:bg-[#1c1916] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#2d2720] border border-stone-200 dark:border-[#383129]'
                     } disabled:cursor-not-allowed`}
                   >
@@ -311,7 +311,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
             !settings.enabled ? 'opacity-60' : 'opacity-100'
           }`}>
             <label className="font-bold text-sm text-stone-900 dark:text-stone-100 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#8B1E1E] dark:text-amber-400" />
+              <BookOpen className="w-4 h-4 text-[#9c793b] dark:text-[#f3d692]" />
               <span>محتوى الإشعار اليومي</span>
             </label>
 
@@ -322,7 +322,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
                 onClick={() => handleCategoryChange('both')}
                 className={`p-2.5 rounded-lg text-right font-bold transition-all cursor-pointer ${
                   settings.category === 'both'
-                    ? 'bg-[#8B1E1E] text-white shadow-xs'
+                    ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] border border-[#c29b57]/50 shadow-xs'
                     : 'bg-white dark:bg-[#1c1916] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#2e2821] border border-stone-200 dark:border-[#383129]'
                 } disabled:cursor-not-allowed`}
               >
@@ -338,7 +338,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
                 onClick={() => handleCategoryChange('wisdom')}
                 className={`p-2.5 rounded-lg text-right font-bold transition-all cursor-pointer ${
                   settings.category === 'wisdom'
-                    ? 'bg-[#8B1E1E] text-white shadow-xs'
+                    ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] border border-[#c29b57]/50 shadow-xs'
                     : 'bg-white dark:bg-[#1c1916] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#2e2821] border border-stone-200 dark:border-[#383129]'
                 } disabled:cursor-not-allowed`}
               >
@@ -354,7 +354,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
                 onClick={() => handleCategoryChange('proverb')}
                 className={`p-2.5 rounded-lg text-right font-bold transition-all cursor-pointer ${
                   settings.category === 'proverb'
-                    ? 'bg-[#8B1E1E] text-white shadow-xs'
+                    ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] border border-[#c29b57]/50 shadow-xs'
                     : 'bg-white dark:bg-[#1c1916] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#2e2821] border border-stone-200 dark:border-[#383129]'
                 } disabled:cursor-not-allowed`}
               >
@@ -380,8 +380,8 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
 
             {/* Notification Card UI */}
             <div className="p-3 rounded-xl bg-white dark:bg-[#24201c] border border-stone-200 dark:border-[#383129] shadow-md flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#8B1E1E] text-amber-200 flex items-center justify-center shrink-0 shadow-2xs">
-                <Bell className="w-5 h-5 text-amber-300" />
+              <div className="w-10 h-10 rounded-xl bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] flex items-center justify-center shrink-0 shadow-2xs border border-[#c29b57]/40">
+                <Bell className="w-5 h-5 text-[#f3d692]" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1 mb-1">
@@ -403,9 +403,9 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
               type="button"
               onClick={handleTestNotification}
               disabled={isTesting}
-              className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#8B1E1E] to-[#6d1616] hover:from-[#9c2222] hover:to-[#7d1919] text-amber-100 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-[#2c2b29] hover:bg-[#1d1c1a] dark:bg-[#3d3528] dark:hover:bg-[#4e4332] border border-[#c29b57]/50 text-[#f3d692] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
-              <Send className={`w-4 h-4 text-amber-300 ${isTesting ? 'animate-bounce' : ''}`} />
+              <Send className={`w-4 h-4 text-[#f3d692] ${isTesting ? 'animate-bounce' : ''}`} />
               <span>{isTesting ? 'جاري إرسال الإشعار...' : 'إرسال إشعار تجريبي الآن (Test)'}</span>
             </button>
 

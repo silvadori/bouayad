@@ -12,7 +12,7 @@ export function LegalNoticeView({ onBackToLeaf }: LegalNoticeViewProps) {
       <div className="mb-6">
         <button
           onClick={onBackToLeaf}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-[#24201c] text-stone-800 dark:text-stone-200 hover:text-[#8B1E1E] dark:hover:text-amber-400 border border-stone-200 dark:border-[#383129] rounded-xl shadow-2xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold bg-[#fdfcfa] dark:bg-[#24201c] text-[#2c2b29] dark:text-stone-200 hover:text-[#9c793b] dark:hover:text-[#f3d692] border border-[#cbb794] dark:border-[#383129] rounded-xl shadow-2xs transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Retour au Feuillet Quotidien (العودة لورقة اليوم)</span>
@@ -20,21 +20,21 @@ export function LegalNoticeView({ onBackToLeaf }: LegalNoticeViewProps) {
       </div>
 
       {/* Header Banner */}
-      <div className="relative bg-gradient-to-br from-[#7a1414] via-[#651010] to-[#480b0b] dark:from-[#581111] dark:via-[#420a0a] dark:to-[#280505] text-amber-50 rounded-2xl p-6 sm:p-10 shadow-xl mb-8 border-2 border-amber-500/40 overflow-hidden">
-        <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#ffd700_1.5px,transparent_1.5px)] [background-size:20px_20px]" />
+      <div className="relative bg-[#fdfcfa] dark:bg-[#1e1b17] text-[#2c2b29] dark:text-stone-100 rounded-2xl p-6 sm:p-10 shadow-[0_14px_38px_-14px_rgba(44,43,41,0.12)] mb-8 border border-[#cbb794] dark:border-[#473d2f] overflow-hidden">
+        <div className="absolute inset-0 opacity-20 dark:opacity-10 pointer-events-none bg-[radial-gradient(#c29b57_1px,transparent_1px)] [background-size:22px_22px]" />
         
         <div className="relative z-10 text-center max-w-2xl mx-auto">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-400/20 border-2 border-amber-400/60 flex items-center justify-center text-amber-300 mb-4 shadow-md">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#2c2b29] dark:bg-[#3d3528] border border-[#c29b57]/60 flex items-center justify-center text-[#f3d692] mb-4 shadow-md">
             <Shield className="w-8 h-8" />
           </div>
 
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-serif text-amber-300 font-bold block mb-1">
+          <span className="text-xs sm:text-sm uppercase tracking-widest font-serif text-[#9c793b] dark:text-[#f3d692] font-bold block mb-1">
             Informations Légales & Réglementaires
           </span>
-          <h1 className="text-2xl sm:text-4xl font-amiri font-black text-white tracking-wide">
+          <h1 className="text-2xl sm:text-4xl font-amiri font-black text-[#2c2b29] dark:text-white tracking-wide">
             Mentions Légales · البيانات القانونية
           </h1>
-          <p className="font-amiri text-base sm:text-lg text-amber-200/90 mt-2" dir="rtl">
+          <p className="font-amiri text-base sm:text-lg text-stone-600 dark:text-stone-300 mt-2" dir="rtl">
             الإطار القانوني، المراجع الرسمية وحقوق الملكية الفكرية
           </p>
         </div>
@@ -46,7 +46,7 @@ export function LegalNoticeView({ onBackToLeaf }: LegalNoticeViewProps) {
         {/* 1. Éditeur de l'application */}
         <div className="bg-white dark:bg-[#1e1b17] border-2 border-stone-200 dark:border-[#352e26] rounded-2xl p-6 sm:p-8 shadow-sm">
           <h2 className="font-serif font-bold text-lg sm:text-xl text-stone-900 dark:text-stone-100 mb-2 flex items-center gap-2">
-            <Globe className="w-5 h-5 text-[#8B1E1E] dark:text-amber-400" />
+            <Globe className="w-5 h-5 text-[#9c793b] dark:text-[#f3d692]" />
             <span>1. Éditeur de l'Application Numérique</span>
           </h2>
           <p className="text-xs font-amiri text-stone-500 dark:text-stone-400 mb-3" dir="rtl">
@@ -87,7 +87,7 @@ export function LegalNoticeView({ onBackToLeaf }: LegalNoticeViewProps) {
         {/* 3. Protection des Données Personnelles (Loi 09-08) */}
         <div className="bg-white dark:bg-[#1e1b17] border-2 border-stone-200 dark:border-[#352e26] rounded-2xl p-6 sm:p-8 shadow-sm">
           <h2 className="font-serif font-bold text-lg sm:text-xl text-stone-900 dark:text-stone-100 mb-2 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-[#8B1E1E] dark:text-amber-400" />
+            <Shield className="w-5 h-5 text-[#9c793b] dark:text-[#f3d692]" />
             <span>3. Protection des Données Personnelles (Conformité Loi Marocaine n° 09-08)</span>
           </h2>
           <p className="text-xs font-amiri text-stone-500 dark:text-stone-400 mb-3" dir="rtl">
@@ -132,7 +132,7 @@ export function LegalNoticeView({ onBackToLeaf }: LegalNoticeViewProps) {
 
         {/* 5. Contact & Assistance */}
         <div className="bg-stone-50 dark:bg-[#221c16] border-2 border-stone-200 dark:border-[#383025] rounded-2xl p-6 sm:p-8 text-center">
-          <Mail className="w-8 h-8 text-[#8B1E1E] dark:text-amber-400 mx-auto mb-3" />
+          <Mail className="w-8 h-8 text-[#9c793b] dark:text-[#f3d692] mx-auto mb-3" />
           <h3 className="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100 mb-1">
             Contact & Suggestions Culturelles
           </h3>

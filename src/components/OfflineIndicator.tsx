@@ -14,11 +14,11 @@ export const OfflineIndicator: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 flex items-center gap-3 rounded-xl bg-[#2a1714] text-amber-100 border border-amber-600/50 p-3 shadow-2xl backdrop-blur-md animate-fadeIn"
+      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 flex items-center gap-3 rounded-xl bg-[#2c2b29] text-[#faf7f0] border border-[#c29b57]/50 p-3 shadow-2xl backdrop-blur-md animate-fadeIn"
       dir="rtl"
     >
-      <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
-        <WifiOff className="w-4 h-4 animate-pulse text-amber-400" />
+      <div className="w-8 h-8 rounded-lg bg-[#c29b57]/20 text-[#f3d692] flex items-center justify-center shrink-0">
+        <WifiOff className="w-4 h-4 text-[#f3d692]" />
       </div>
       <div className="flex-1 text-right">
         <p className="text-xs font-bold font-amiri text-amber-200">

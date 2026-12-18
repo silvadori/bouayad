@@ -337,8 +337,8 @@ export default function App() {
   return (
     <div className={`min-h-screen flex flex-col transition-colors duration-300 ${
       isDarkMode
-        ? 'bg-[#151311] text-stone-100 selection:bg-amber-900/60'
-        : 'bg-[#f7f4ee] text-stone-900 selection:bg-amber-200'
+        ? 'alabaster-canvas text-stone-100 selection:bg-amber-900/60'
+        : 'alabaster-canvas text-[#1e1d1b] selection:bg-[#f3d692]/50'
     }`}>
       
       {/* Strict 1-row, 3-zone Header */}
@@ -427,12 +427,12 @@ export default function App() {
       </main>
 
       {/* Cultural Heritage Footer with Page Links */}
-      <footer className="mt-auto border-t border-stone-200 dark:border-[#2f2923] bg-[#f4efe6] dark:bg-[#1a1714] py-8 text-xs text-stone-600 dark:text-stone-400 transition-colors">
+      <footer className="mt-auto border-t border-[#dfd2bc] dark:border-[#2f2923] bg-[#faf7f0] dark:bg-[#1a1714] py-8 text-xs text-stone-600 dark:text-stone-400 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
           
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <span className="font-serif font-bold text-stone-900 dark:text-stone-100 text-sm block">
+              <span className="font-serif font-bold text-[#2c2b29] dark:text-stone-100 text-sm block">
                 L'Éphéméride Bouayad · اليومية العصرية لبوعياد
               </span>
               <span className="text-stone-500 dark:text-stone-400 font-amiri text-xs" dir="rtl">
@@ -448,45 +448,45 @@ export default function App() {
               <span>الأمثال والطب الشعبي</span>
             </div>
 
-            <div className="text-[11px] text-stone-400 dark:text-stone-500">
+            <div className="text-[11px] text-[#9c793b] dark:text-stone-400">
               Hommage au patrimoine culturel marocain
             </div>
           </div>
 
           {/* Navigation Links for Legal, Terms, and About */}
-          <div className="pt-4 border-t border-stone-200/80 dark:border-[#2a241e] flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
+          <div className="pt-4 border-t border-[#e5dac5] dark:border-[#2a241e] flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
             <div className="flex items-center gap-4 flex-wrap justify-center font-medium">
               <button
                 onClick={() => {
                   setActiveTab('about');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`hover:text-[#8B1E1E] dark:hover:text-amber-400 transition-colors cursor-pointer ${
-                  activeTab === 'about' ? 'text-[#8B1E1E] dark:text-amber-400 font-bold underline' : ''
+                className={`hover:text-[#9c793b] dark:hover:text-[#f3d692] transition-colors cursor-pointer ${
+                  activeTab === 'about' ? 'text-[#2c2b29] dark:text-[#f3d692] font-bold underline decoration-[#c29b57]' : ''
                 }`}
               >
                 À propos de nous (من نحن)
               </button>
-              <span className="text-stone-300 dark:text-stone-700">·</span>
+              <span className="text-[#cbb794] dark:text-stone-700">·</span>
               <button
                 onClick={() => {
                   setActiveTab('terms');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`hover:text-[#8B1E1E] dark:hover:text-amber-400 transition-colors cursor-pointer ${
-                  activeTab === 'terms' ? 'text-[#8B1E1E] dark:text-amber-400 font-bold underline' : ''
+                className={`hover:text-[#9c793b] dark:hover:text-[#f3d692] transition-colors cursor-pointer ${
+                  activeTab === 'terms' ? 'text-[#2c2b29] dark:text-[#f3d692] font-bold underline decoration-[#c29b57]' : ''
                 }`}
               >
                 Conditions générales (الشروط والأحكام)
               </button>
-              <span className="text-stone-300 dark:text-stone-700">·</span>
+              <span className="text-[#cbb794] dark:text-stone-700">·</span>
               <button
                 onClick={() => {
                   setActiveTab('legal');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`hover:text-[#8B1E1E] dark:hover:text-amber-400 transition-colors cursor-pointer ${
-                  activeTab === 'legal' ? 'text-[#8B1E1E] dark:text-amber-400 font-bold underline' : ''
+                className={`hover:text-[#9c793b] dark:hover:text-[#f3d692] transition-colors cursor-pointer ${
+                  activeTab === 'legal' ? 'text-[#2c2b29] dark:text-[#f3d692] font-bold underline decoration-[#c29b57]' : ''
                 }`}
               >
                 Mentions légales (البيانات القانونية)
@@ -532,19 +532,19 @@ export default function App() {
           dir="rtl"
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-[#8B1E1E] dark:bg-[#721515] text-amber-50 px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 font-amiri text-sm max-w-[92vw] sm:max-w-md transition-all animate-bounce-short"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-[#2c2b29] dark:bg-[#231f1b] text-[#faf7f0] px-4 py-3 rounded-xl shadow-2xl border border-[#c29b57]/50 font-amiri text-sm max-w-[92vw] sm:max-w-md transition-all"
         >
-          <div className="w-8 h-8 rounded-lg bg-amber-400/20 flex items-center justify-center shrink-0">
-            <MapPin className="w-4 h-4 text-amber-300" />
+          <div className="w-8 h-8 rounded-lg bg-[#c29b57]/20 flex items-center justify-center shrink-0">
+            <MapPin className="w-4 h-4 text-[#f3d692]" />
           </div>
           <div className="flex-1 leading-snug">
-            <span className="font-bold text-amber-200 block text-xs">تحديد الموقع الجغرافي</span>
+            <span className="font-bold text-[#f3d692] block text-xs">تحديد الموقع الجغرافي</span>
             <span className="text-stone-100">{cityNotification.message}</span>
           </div>
           <button
             type="button"
             onClick={() => setCityNotification(null)}
-            className="text-amber-200/80 hover:text-white p-1 rounded-md text-xs transition-colors cursor-pointer"
+            className="text-stone-300 hover:text-white p-1 rounded-md text-xs transition-colors cursor-pointer"
             aria-label="إغلاق التنبيه"
           >
             ✕

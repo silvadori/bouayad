@@ -65,7 +65,7 @@ export function SearchModal({
         <div className="p-4 sm:p-5 border-b border-stone-200 dark:border-[#332c25] bg-white dark:bg-[#231f1b]">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100 flex items-center gap-2">
-              <Search className="w-4 h-4 text-[#8B1E1E] dark:text-amber-400" />
+              <Search className="w-4 h-4 text-[#9c793b] dark:text-[#f3d692]" />
               <span>Recherche dans la Mémoire Bouayad</span>
             </h3>
             <button
@@ -83,7 +83,7 @@ export function SearchModal({
               placeholder="Rechercher un proverbe (اللسان، الواد، الحديد...), un remède (الشيبة، الزعتر...), ou un verset..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full text-xs sm:text-sm pl-9 pr-3 py-2 bg-stone-50 dark:bg-[#181512] text-stone-900 dark:text-stone-100 border border-stone-300 dark:border-[#383129] rounded-lg focus:outline-hidden focus:ring-1 focus:ring-[#8B1E1E] dark:focus:ring-amber-400"
+              className="w-full text-xs sm:text-sm pl-9 pr-3 py-2 bg-stone-50 dark:bg-[#181512] text-stone-900 dark:text-stone-100 border border-[#cbb794] dark:border-[#383129] rounded-lg focus:outline-hidden focus:ring-1 focus:ring-[#c29b57] dark:focus:ring-[#f3d692]"
               autoFocus
             />
           </div>
@@ -94,7 +94,7 @@ export function SearchModal({
               onClick={() => setFilterType('all')}
               className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                 filterType === 'all'
-                  ? 'bg-[#8B1E1E] dark:bg-[#721818] text-white font-medium'
+                  ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] font-medium'
                   : 'bg-stone-100 dark:bg-[#29241f] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#322c26]'
               }`}
             >
@@ -104,7 +104,7 @@ export function SearchModal({
               onClick={() => setFilterType('proverbs')}
               className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                 filterType === 'proverbs'
-                  ? 'bg-[#8B1E1E] dark:bg-[#721818] text-white font-medium'
+                  ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] font-medium'
                   : 'bg-stone-100 dark:bg-[#29241f] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#322c26]'
               }`}
             >
@@ -114,7 +114,7 @@ export function SearchModal({
               onClick={() => setFilterType('health')}
               className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                 filterType === 'health'
-                  ? 'bg-[#8B1E1E] dark:bg-[#721818] text-white font-medium'
+                  ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] font-medium'
                   : 'bg-stone-100 dark:bg-[#29241f] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#322c26]'
               }`}
             >
@@ -124,7 +124,7 @@ export function SearchModal({
               onClick={() => setFilterType('quran')}
               className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                 filterType === 'quran'
-                  ? 'bg-[#8B1E1E] dark:bg-[#721818] text-white font-medium'
+                  ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] font-medium'
                   : 'bg-stone-100 dark:bg-[#29241f] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#322c26]'
               }`}
             >
@@ -134,7 +134,7 @@ export function SearchModal({
               onClick={() => setFilterType('hadith')}
               className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                 filterType === 'hadith'
-                  ? 'bg-[#8B1E1E] dark:bg-[#721818] text-white font-medium'
+                  ? 'bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] font-medium'
                   : 'bg-stone-100 dark:bg-[#29241f] text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-[#322c26]'
               }`}
             >
@@ -156,7 +156,7 @@ export function SearchModal({
             results.map(({ item, index }) => (
               <div
                 key={index}
-                className="bg-white dark:bg-[#231f1b] border border-stone-200 dark:border-[#352e26] rounded-xl p-4 shadow-2xs hover:border-[#8B1E1E]/40 dark:hover:border-amber-400/40 transition-colors"
+                className="bg-white dark:bg-[#231f1b] border border-[#e5dac5] dark:border-[#352e26] rounded-xl p-4 shadow-2xs hover:border-[#c29b57] dark:hover:border-[#f3d692]/40 transition-colors"
               >
                 {/* Proverb */}
                 <div className="mb-2">
@@ -200,7 +200,7 @@ export function SearchModal({
                       onSelectLibraryItem(index);
                       onClose();
                     }}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E1E] dark:text-amber-400 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#9c793b] dark:text-[#f3d692] hover:underline cursor-pointer"
                   >
                     <span>Charger ce contenu dans le feuillet</span>
                     <ArrowRight className="w-3.5 h-3.5" />

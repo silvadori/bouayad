@@ -33,8 +33,8 @@ export function FavoritesModal({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-stone-200 dark:border-[#332c25] flex items-center justify-between bg-white dark:bg-[#231f1b]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#8B1E1E]/10 dark:bg-[#8B1E1E]/30 text-[#8B1E1E] dark:text-amber-400 flex items-center justify-center">
-              <Bookmark className="w-4 h-4 fill-[#8B1E1E] dark:fill-amber-400" />
+            <div className="w-8 h-8 rounded-lg bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] flex items-center justify-center">
+              <Bookmark className="w-4 h-4 fill-[#f3d692]" />
             </div>
             <div>
               <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100">
@@ -72,7 +72,7 @@ export function FavoritesModal({
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-bold text-[#8B1E1E] dark:text-amber-400 font-serif">
+                    <span className="text-xs sm:text-sm font-bold text-[#9c793b] dark:text-[#f3d692] font-serif">
                       {item.formattedFr}
                     </span>
                     <span className="text-stone-300 dark:text-stone-600">·</span>

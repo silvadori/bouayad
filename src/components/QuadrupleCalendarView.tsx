@@ -43,10 +43,10 @@ export function QuadrupleCalendarView({
       
       {/* Title & Introduction */}
       <div className="text-center max-w-3xl mx-auto mb-10">
-        <span className="text-xs uppercase font-serif tracking-widest text-[#8B1E1E] dark:text-amber-400 font-bold block mb-1">
+        <span className="text-xs uppercase font-serif tracking-widest text-[#9c793b] dark:text-[#f3d692] font-bold block mb-1">
           L'Éphéméride Bouayad · تقويم الأصالة
         </span>
-        <h2 className="text-2xl sm:text-3xl font-bold font-serif text-stone-900 dark:text-stone-100 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#2c2b29] dark:text-stone-100 tracking-tight">
           Le Quadruple Calendrier Marocain
         </h2>
         <p className="font-amiri text-lg text-stone-700 dark:text-stone-300 mt-1" dir="rtl">
@@ -58,13 +58,13 @@ export function QuadrupleCalendarView({
       </div>
 
       {/* Interactive Date Converter Bar */}
-      <div className="bg-white dark:bg-[#1e1b17] border border-stone-200 dark:border-[#352e26] rounded-xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-center justify-between gap-4 transition-colors">
+      <div className="bg-[#fdfcfa] dark:bg-[#1e1b17] border border-[#cbb794] dark:border-[#352e26] rounded-xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-center justify-between gap-4 transition-colors">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#8B1E1E]/10 dark:bg-[#8B1E1E]/30 text-[#8B1E1E] dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] flex items-center justify-center shrink-0">
             <ArrowRightLeft className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-stone-900 dark:text-stone-100">Convertisseur Quadruple Instantané</h3>
+            <h3 className="text-sm font-bold text-[#2c2b29] dark:text-stone-100">Convertisseur Quadruple Instantané</h3>
             <p className="text-xs text-stone-500 dark:text-stone-400">Choisissez une date grégorienne pour calculer ses équivalents dans les 4 تقاويم</p>
           </div>
         </div>
@@ -74,11 +74,11 @@ export function QuadrupleCalendarView({
             type="date"
             value={testDateStr}
             onChange={(e) => setTestDateStr(e.target.value)}
-            className="text-xs sm:text-sm font-medium px-3 py-1.5 border border-stone-300 dark:border-[#383129] dark:bg-[#181512] dark:text-stone-100 rounded-md focus:outline-hidden focus:ring-1 focus:ring-[#8B1E1E] dark:focus:ring-amber-400"
+            className="text-xs sm:text-sm font-medium px-3 py-1.5 border border-[#cbb794] dark:border-[#383129] bg-[#faf7f0] dark:bg-[#181512] dark:text-stone-100 rounded-md focus:outline-hidden focus:ring-1 focus:ring-[#c29b57] dark:focus:ring-[#f3d692]"
           />
           <button
             onClick={() => onSelectDate(selectedDate)}
-            className="text-xs font-semibold px-3 py-1.5 bg-[#8B1E1E] hover:bg-[#741818] dark:bg-[#751616] dark:hover:bg-[#8B1E1E] text-white rounded-md transition-colors cursor-pointer"
+            className="text-xs font-semibold px-3.5 py-2 bg-[#2c2b29] hover:bg-[#1d1c1a] dark:bg-[#3d3528] dark:hover:bg-[#4e4332] text-[#f3d692] border border-[#c29b57]/40 rounded-md transition-colors cursor-pointer"
           >
             Afficher ce Feuillet
           </button>
@@ -89,28 +89,28 @@ export function QuadrupleCalendarView({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-12">
         
         {/* 1. Calendrier Grégorien */}
-        <div className="bg-white dark:bg-[#1e1b17] border-2 border-stone-200 dark:border-[#352e26] rounded-2xl p-5 sm:p-6 shadow-sm hover:border-stone-300 dark:hover:border-stone-600 transition-colors">
+        <div className="bg-[#fdfcfa] dark:bg-[#1e1b17] border border-[#cbb794] dark:border-[#352e26] rounded-2xl p-5 sm:p-6 shadow-sm hover:border-[#c29b57] dark:hover:border-stone-600 transition-colors">
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-stone-100 dark:bg-[#28221c] text-stone-800 dark:text-stone-200 flex items-center justify-center shrink-0">
-                <Calendar className="w-5 h-5 text-[#8B1E1E] dark:text-amber-400" />
+              <div className="w-10 h-10 rounded-xl bg-[#faf7f0] dark:bg-[#28221c] border border-[#e5dac5] dark:border-[#383129] text-[#2c2b29] dark:text-stone-200 flex items-center justify-center shrink-0">
+                <Calendar className="w-5 h-5 text-[#9c793b] dark:text-[#f3d692]" />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100">التقويم الميلادي (المدني)</h3>
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#2c2b29] dark:text-stone-100">التقويم الميلادي (المدني)</h3>
                 <span className="text-xs sm:text-sm font-sans text-stone-500 dark:text-stone-400">Calendrier Grégorien International</span>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold bg-stone-100 dark:bg-[#28221c] text-stone-700 dark:text-stone-300 px-2.5 py-1 rounded-md">
+            <span className="text-xs font-mono font-bold text-[#9c793b] dark:text-stone-300">
               شمسي · 365.24 يوم
             </span>
           </div>
 
-          <div className="bg-stone-50 dark:bg-[#161310] border border-stone-200/90 dark:border-[#332a20] rounded-xl p-3.5 text-center mb-3.5 shadow-2xs">
+          <div className="bg-[#faf7f0] dark:bg-[#161310] border border-[#e5dac5] dark:border-[#332a20] rounded-xl p-3.5 text-center mb-3.5 shadow-2xs">
             <div className="text-xs text-stone-500 dark:text-stone-400 font-serif">التاريخ المقابل :</div>
-            <div className="font-amiri text-lg sm:text-xl font-bold text-[#8B1E1E] dark:text-amber-400 my-0.5" dir="rtl">
+            <div className="font-amiri text-lg sm:text-xl font-bold text-[#9c793b] dark:text-[#f3d692] my-0.5" dir="rtl">
               {quadruple.gregorian.formattedAr}
             </div>
-            <div className="font-bold text-stone-800 dark:text-stone-200 text-sm sm:text-base font-serif">
+            <div className="font-bold text-[#2c2b29] dark:text-stone-200 text-sm sm:text-base font-serif">
               {quadruple.gregorian.formattedFr}
             </div>
           </div>

@@ -30,14 +30,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       return (
         <button
           onClick={install}
-          className={`w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1E1E] to-[#6a1515] text-amber-100 hover:from-[#9d2424] hover:to-[#781919] font-bold text-sm shadow-md transition-all cursor-pointer font-amiri ${className}`}
+          className={`w-full flex items-center justify-between p-3 rounded-xl bg-[#2c2b29] text-[#f3d692] hover:bg-[#1d1c1a] border border-[#c29b57]/50 font-bold text-sm shadow-md transition-all cursor-pointer font-amiri ${className}`}
           dir="rtl"
         >
           <span className="flex items-center gap-2">
-            <Download className="w-4 h-4 text-amber-300" />
+            <Download className="w-4 h-4 text-[#f3d692]" />
             <span>تثبيت اليومية كتطبيق (PWA)</span>
           </span>
-          <span className="text-[10px] bg-amber-400 text-stone-950 font-sans px-2 py-0.5 rounded-full font-bold">
+          <span className="text-[10px] bg-[#c29b57] text-[#1d1c1a] font-sans px-2 py-0.5 rounded-sm font-bold">
             مجاني
           </span>
         </button>
@@ -47,12 +47,12 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     return (
       <button
         onClick={install}
-        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#8B1E1E] dark:text-amber-300 border border-amber-600/30 dark:border-amber-500/40 text-xs font-bold font-amiri shadow-2xs transition-colors cursor-pointer ${className}`}
+        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#faf7f0] hover:bg-[#f1e7d5] dark:bg-[#2a241b] dark:hover:bg-[#352d22] text-[#2c2b29] dark:text-[#f3d692] border border-[#cbb794] dark:border-[#c29b57]/40 text-xs font-bold font-amiri shadow-2xs transition-colors cursor-pointer ${className}`}
         title="تثبيت اليومية كتطبيق على جهازك (PWA)"
         aria-label="Installer l'application"
         dir="rtl"
       >
-        <Download className="w-3.5 h-3.5 text-[#8B1E1E] dark:text-amber-400 shrink-0" />
+        <Download className="w-3.5 h-3.5 text-[#9c793b] dark:text-[#f3d692] shrink-0" />
         <span className="whitespace-nowrap">تثبيت التطبيق</span>
       </button>
     );
@@ -99,7 +99,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             >
               <div className="flex items-center justify-between border-b border-stone-200 dark:border-[#332c24] pb-3 mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#8B1E1E] text-amber-200 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-lg bg-[#2c2b29] text-[#f3d692] flex items-center justify-center font-bold">
                     📱
                   </div>
                   <div>
@@ -121,7 +121,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
               <div className="space-y-3 text-xs leading-relaxed text-stone-700 dark:text-stone-300">
                 <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-stone-100 dark:bg-[#25201b]">
-                  <span className="w-5 h-5 rounded-full bg-[#8B1E1E] text-white flex items-center justify-center font-bold text-[11px] shrink-0 font-sans">
+                  <span className="w-5 h-5 rounded-full bg-[#2c2b29] text-[#f3d692] flex items-center justify-center font-bold text-[11px] shrink-0 font-sans">
                     1
                   </span>
                   <div>
@@ -133,7 +133,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-stone-100 dark:bg-[#25201b]">
-                  <span className="w-5 h-5 rounded-full bg-[#8B1E1E] text-white flex items-center justify-center font-bold text-[11px] shrink-0 font-sans">
+                  <span className="w-5 h-5 rounded-full bg-[#2c2b29] text-[#f3d692] flex items-center justify-center font-bold text-[11px] shrink-0 font-sans">
                     2
                   </span>
                   <div>
@@ -145,7 +145,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-stone-100 dark:bg-[#25201b]">
-                  <span className="w-5 h-5 rounded-full bg-[#8B1E1E] text-white flex items-center justify-center font-bold text-[11px] shrink-0 font-sans">
+                  <span className="w-5 h-5 rounded-full bg-[#2c2b29] text-[#f3d692] flex items-center justify-center font-bold text-[11px] shrink-0 font-sans">
                     3
                   </span>
                   <div>
@@ -158,7 +158,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
               <button
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-4 w-full py-2 bg-[#8B1E1E] hover:bg-[#721818] text-white rounded-xl font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                className="mt-4 w-full py-2 bg-[#2c2b29] hover:bg-[#1d1c1a] text-[#f3d692] rounded-xl font-bold text-xs shadow-xs transition-colors cursor-pointer"
               >
                 فهمت، شكراً
               </button>

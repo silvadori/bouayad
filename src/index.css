@@ -25,23 +25,37 @@
 
 /* Paper perforation dashed line style */
 .perforated-border {
-  background-image: radial-gradient(circle, #a8a29e 1.5px, transparent 1.5px);
+  background-image: radial-gradient(circle, #c7b89c 1.25px, transparent 1.25px);
   background-size: 8px 3px;
   background-repeat: repeat-x;
 }
 :is(.dark, .dark *) .perforated-border {
-  background-image: radial-gradient(circle, #443c33 1.5px, transparent 1.5px);
+  background-image: radial-gradient(circle, #443c33 1.25px, transparent 1.25px);
 }
 
-/* Moroccan Zellij / Arabesque subtle paper watermark */
+/* Alabaster Editorial Paper Surface */
 .moroccan-paper {
-  background-color: #fcfbf7;
-  background-image: radial-gradient(#e7e1d5 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
+  background-color: #fdfcfa;
+  background-image: radial-gradient(rgba(194, 155, 87, 0.14) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
 }
 :is(.dark, .dark *) .moroccan-paper {
   background-color: #1e1b17;
-  background-image: radial-gradient(#2d2720 0.75px, transparent 0.75px);
+  background-image: radial-gradient(rgba(217, 177, 102, 0.1) 0.75px, transparent 0.75px);
+}
+
+/* Soft pearl ambient canvas */
+.alabaster-canvas {
+  background-color: #f4f1ea;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(214, 185, 134, 0.22) 0px, transparent 48%),
+    radial-gradient(at 10% 85%, rgba(214, 185, 134, 0.14) 0px, transparent 50%);
+}
+:is(.dark, .dark *) .alabaster-canvas {
+  background-color: #141210;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(194, 155, 87, 0.08) 0px, transparent 48%),
+    radial-gradient(at 10% 85%, rgba(194, 155, 87, 0.05) 0px, transparent 50%);
 }
 
 /* 3D Flip Card styles */

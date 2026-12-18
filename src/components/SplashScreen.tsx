@@ -55,7 +55,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
           }
         }, 150);
       }}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f7f4ee] dark:bg-[#151311] transition-opacity duration-400 cursor-pointer select-none ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f4f1ea] dark:bg-[#151311] transition-opacity duration-400 cursor-pointer select-none ${
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       role="dialog"
@@ -63,22 +63,22 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     >
       {/* Centered Splash Circle containing JUST the calendar icon */}
       <div className="relative flex items-center justify-center">
-        {/* Subtle decorative pulse ring */}
-        <div className="absolute inset-0 -m-3 rounded-full bg-amber-400/20 dark:bg-amber-400/10 blur-md animate-pulse" />
+        {/* Subtle static halo */}
+        <div className="absolute inset-0 -m-3 rounded-full bg-[#c29b57]/15 dark:bg-[#c29b57]/10 blur-md" />
 
         {/* The Circle */}
-        <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white dark:bg-[#221e1a] border-3 border-amber-500/40 dark:border-amber-400/30 shadow-2xl flex items-center justify-center transition-transform hover:scale-105">
+        <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#fdfcfa] dark:bg-[#221e1a] border-2 border-[#cbb794] dark:border-[#c29b57]/40 shadow-2xl flex items-center justify-center transition-transform hover:scale-105">
           {/* Inside the circle: JUST the calendar icon */}
-          <CalendarDays className="w-14 h-14 sm:w-16 sm:h-16 text-[#8B1E1E] dark:text-amber-400 drop-shadow-xs" />
+          <CalendarDays className="w-14 h-14 sm:w-16 sm:h-16 text-[#2c2b29] dark:text-[#f3d692] drop-shadow-xs" />
         </div>
       </div>
 
       {/* App Wordmark Title underneath */}
       <div className="mt-5 text-center">
-        <h1 className="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 tracking-wide">
+        <h1 className="font-serif text-lg sm:text-xl font-bold text-[#2c2b29] dark:text-stone-100 tracking-wide">
           اليومية لبوعياد
         </h1>
-        <p className="text-xs text-amber-800 dark:text-amber-400/90 font-amiri mt-0.5" dir="rtl">
+        <p className="text-xs text-[#9c793b] dark:text-[#f3d692]/90 font-amiri mt-0.5" dir="rtl">
           اليومية العصرية لبوعياد
         </p>
       </div>

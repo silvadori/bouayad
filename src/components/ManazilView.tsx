@@ -24,7 +24,7 @@ export function ManazilView({ currentDate }: ManazilViewProps) {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 px-2">
-        <span className="text-xs sm:text-sm uppercase font-serif tracking-widest text-[#8B1E1E] dark:text-amber-400 font-bold block mb-1.5">
+        <span className="text-xs sm:text-sm uppercase font-serif tracking-widest text-[#9c793b] dark:text-[#f3d692] font-bold block mb-1.5">
           تقويم الفلاح والأنواء الفلكية بالمغرب
         </span>
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-serif text-stone-900 dark:text-stone-100 tracking-tight">
@@ -113,7 +113,7 @@ export function ManazilView({ currentDate }: ManazilViewProps) {
             placeholder="ابحث عن منزلة أو مثل..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full text-xs sm:text-sm font-sans pl-9 pr-3 py-2 bg-white dark:bg-[#181512] text-stone-900 dark:text-stone-100 border border-stone-300 dark:border-[#383129] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#8B1E1E] dark:focus:ring-amber-400"
+            className="w-full text-xs sm:text-sm font-sans pl-9 pr-3 py-2 bg-white dark:bg-[#181512] text-stone-900 dark:text-stone-100 border border-[#cbb794] dark:border-[#383129] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#c29b57] dark:focus:ring-[#f3d692]"
           />
         </div>
       </div>
@@ -148,7 +148,7 @@ export function ManazilView({ currentDate }: ManazilViewProps) {
                     {m.startDateFellahi}
                   </span>
                   {isCurrent && (
-                    <span className="mt-1.5 inline-block text-[10px] bg-[#8B1E1E] dark:bg-[#961e1e] text-white px-2 py-0.5 rounded-sm font-black uppercase tracking-wider">
+                    <span className="mt-1.5 inline-block text-[10px] bg-[#2c2b29] dark:bg-[#3d3528] text-[#f3d692] px-2 py-0.5 rounded-sm font-black uppercase tracking-wider">
                       الآن جارية
                     </span>
                   )}
