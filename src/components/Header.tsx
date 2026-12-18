@@ -81,7 +81,7 @@ export function Header({
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#fdfcfa]/95 dark:bg-[#1a1714]/95 backdrop-blur-md border-b border-[#dfd2bc] dark:border-[#2f2923] shadow-xs transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1 sm:gap-6">
           
           {/* Zone 1: Wordmark Brand & Mobile Hamburger */}
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">

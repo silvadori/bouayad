@@ -187,11 +187,6 @@ export default function App() {
     );
   };
 
-  // Automatically detect user city on app launch
-  useEffect(() => {
-    detectUserCity(false);
-  }, []);
-
   const [favorites, setFavorites] = useState<SavedLeafItem[]>(() => {
     try {
       const saved = localStorage.getItem('bouayad_favorites');

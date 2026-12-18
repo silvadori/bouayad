@@ -1,90 +1,127 @@
-# 📖 L'Éphéméride Bouayad · اليومية العصرية لبوعياد
+# L'Éphéméride Bouayad · اليومية العصرية لبوعياد
 
-> **L'authentique calendrier éphéméride marocain traditionnel en version Web & PWA moderne, accessible hors-ligne.**
+> Le calendrier éphéméride marocain traditionnel, en application Web et PWA moderne.
 
-Une reproduction numérique fidèle et interactive du célèbre calendrier mural effeuillable marocain « **اليومية العصرية لبوعياد** », présent depuis des décennies dans les foyers et commerces du Royaume du Maroc.
+**Application en ligne : [https://bouayad.vercel.app](https://bouayad.vercel.app/)**
 
----
+![L'Éphéméride Bouayad](public/og-image.png)
 
-## ✨ Fonctionnalités Principales
+L'Éphéméride Bouayad reproduit l'esprit du calendrier mural effeuillable marocain « اليومية العصرية لبوعياد ». Elle réunit le feuillet du jour, les calendriers utilisés au Maroc, les horaires de prière, les stations agricoles traditionnelles et un contenu quotidien en français et en arabe.
 
-- 🗓️ **Quadruple Calendrier Marocain en Temps Réel :**
-  - **Calendrier Grégorien civil** (international).
-  - **Calendrier Hégirien musulman** (avec ajustement visuel de lune selon les Habous).
-  - **Calendrier Agricole Fellahi (*Ajami*)** : décalé de 13 jours, dictant les travaux de la terre.
-  - **Calendrier Amazighe séculaire** (An 2976, célébrant *Yennayer* / 14 janvier).
-- 🕌 **Horaires Officiels de Prière (GMT+0) :**
-  - Calcul officiel selon les critères du Ministère des Habous et des Affaires Islamiques du Maroc (Fajr 19°, Icha 17°, jurisprudence malékite pour le Asr).
-  - Couverture complète des villes et provinces marocaines (Casablanca, Rabat, Fès, Marrakech, Tanger, Agadir, Oujda, Laâyoune, etc.).
-  - Indication de la prière suivante avec compte à rebours et carillon d'adhan optionnel.
-  - Direction de la Qibla pour chaque ville.
-  - Tableau prévisionnel des 7 prochains jours.
-- 🌾 **Guide des 28 Manazil Agricoles & Saisons Marocaines :**
-  - Les 28 stations lunaires traditionnelles (*Manazil*) avec leurs étoiles et dictons agraires.
-  - Suivi des grandes saisons : *Layali* (البيوض والسود), *Smayem* (السمايم), *Houssom* (الحسوم), *Nissane* (ماء النيسان).
-- 📜 **Contenu Quotidien Authentique au Recto & Verso :**
-  - **Recto :** Verset coranique du jour avec réflexion (*Tafsir*), Hadith prophétique authentique, et proverbe marocain en Darija avec explication de la morale.
-  - **Verso :** Remède de phytothérapie traditionnelle marocaine (*Tibb Al-Aachab*), astuce domestique (*Hila*), événement marquant de l'histoire du Maroc, طور القمر (phase lunaire et % d'illumination) et sagesse du jour.
-- ✂️ **Effeuillage Interactif Réaliste :**
-  - Effet sonore et animation festive de découpe de la feuille du jour pour passer au jour suivant.
-  - Retournement fluide 3D pour consulter le verso (ظهر الورقة).
-- 📱 **Progressive Web App (PWA) & Mode Hors-Ligne :**
-  - Installable en 1 clic sur iPhone, iPad, Android, Windows et Mac.
-  - Fonctionne à 100% sans connexion Internet grâce au cache Workbox.
-- 👁️ **Accessibilité & Personnalisation :**
-  - Sélecteur de taille de texte global (Compact, Normal, Grand, Très Grand) pour le confort visuel de toutes les générations.
-  - Mode sombre (*Charcoal Parchment*) et Mode jour (*Papier Authentique*).
-  - Sauvegarde locale des feuillets favoris et moteur de recherche thématique dans les proverbes.
-- 🔒 **Respect Total de la Vie Privée :**
-  - Aucune inscription requise, zéro publicité, aucun traceur. Données stockées à 100% en local (*localStorage*).
+## Fonctionnalités
 
----
+- **Quadruple calendrier**
+  - Calendrier grégorien civil.
+  - Calendrier hégirien, avec ajustement visuel possible.
+  - Calendrier agricole fellahi, décalé de 13 jours.
+  - Calendrier amazigh et célébration de Yennayer.
+- **Feuillet quotidien recto et verso**
+  - Verset, hadith, proverbe marocain en darija et explication.
+  - Remède traditionnel, astuce domestique, événement historique, phase lunaire et sagesse du jour.
+  - Navigation par date et animation d'effeuillage.
+- **Horaires de prière au Maroc**
+  - Calcul local selon les paramètres marocains utilisés par l'application, Fajr à 19 degrés et Icha à 17 degrés.
+  - Choix de la ville, détection géographique facultative et direction de la Qibla.
+  - Prochaine prière, compte à rebours et prévisions sur plusieurs jours.
+- **Manazil et saisons agricoles**
+  - Les 28 stations lunaires traditionnelles.
+  - Repères des saisons marocaines comme Layali, Smayem, Houssom et Nissane.
+- **Confort et personnalisation**
+  - Mode jour et mode sombre.
+  - Plusieurs tailles de texte.
+  - Favoris, recherche dans les contenus et notifications facultatives.
+- **PWA et hors-ligne**
+  - Installation sur mobile et ordinateur depuis le navigateur.
+  - Cache applicatif Workbox pour continuer à consulter l'éphéméride après un premier chargement, même sans connexion.
+  - Préférences et favoris conservés localement dans le navigateur.
 
-## 🚀 Installation & Développement Local
+Aucun compte n'est requis. L'application ne demande aucune variable d'environnement et n'appelle aucune API métier : les calendriers et horaires sont calculés dans le navigateur. Les polices Web sont chargées depuis Google Fonts lors du premier accès, puis mises en cache par le service worker.
+
+## Stack technique
+
+- React 19
+- TypeScript
+- Vite 8
+- Tailwind CSS 4
+- Motion
+- Lucide React
+- vite-plugin-pwa et Workbox
+- Bun pour l'installation et les scripts
+
+## Développement local
 
 ### Prérequis
-- [Node.js](https://nodejs.org/) (version 18 ou supérieure)
-- npm ou pnpm
 
-### Instructions
+- Node.js 20.19 ou supérieur, ou Node.js 22.12 ou supérieur
+- Bun
 
-1. **Cloner le dépôt :**
-   ```bash
-   git clone https://github.com/votre-nom-utilisateur/bouayad-ephemeride.git
-   cd bouayad-ephemeride
-   ```
+### Installation
 
-2. **Installer les dépendances :**
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/silvadori/bouayad.git
+cd bouayad
+bun install --frozen-lockfile
+```
 
-3. **Lancer le serveur de développement :**
-   ```bash
-   npm run dev
-   ```
-   L'application sera accessible sur `http://localhost:3000`.
+### Lancer l'application
 
-4. **Compiler pour la production :**
-   ```bash
-   npm run build
-   ```
-   Les fichiers optimisés seront générés dans le dossier `dist/`.
+```bash
+bun run dev
+```
 
----
+L'application de développement est disponible sur [http://localhost:3000](http://localhost:3000).
 
-## 🌐 Déploiement sur Netlify
+### Vérifier et compiler
 
-Le projet inclut déjà les fichiers `netlify.toml` et `public/_redirects`.
+```bash
+bun run lint
+bun run build
+bun run preview
+```
 
-1. Connectez votre dépôt GitHub sur [Netlify](https://app.netlify.com/).
-2. Les paramètres sont détectés automatiquement :
-   - **Build command :** `npm run build`
-   - **Publish directory :** `dist`
-3. Cliquez sur **Deploy site**.
+Le build de production est généré dans `dist/`.
 
----
+## Scripts
 
-## ⚖️ Licence & Patrimoine
+| Commande | Description |
+| --- | --- |
+| `bun run dev` | Lance le serveur de développement Vite sur le port 3000. |
+| `bun run lint` | Vérifie les types TypeScript sans générer de fichiers. |
+| `bun run build` | Génère le build de production et le service worker PWA. |
+| `bun run preview` | Sert localement le build de production. |
+| `bun run clean` | Supprime le dossier `dist/`. |
 
-Ce projet est une initiative culturelle et patrimoniale à but non lucratif, dédiée à la sauvegarde et à la célébration de la mémoire populaire et spirituelle marocaine.
+## Déploiement sur Vercel
+
+Le projet est déployé en production sur **[bouayad.vercel.app](https://bouayad.vercel.app/)**.
+
+La configuration versionnée dans `vercel.json` définit :
+
+- **Framework :** Vite
+- **Installation :** `bun install --frozen-lockfile`
+- **Build :** `bun run build`
+- **Dossier de sortie :** `dist`
+- **Repli SPA :** toutes les routes servent `index.html`
+- **En-têtes PWA :** revalidation immédiate pour `sw.js` et `manifest.webmanifest`
+
+Le manifest PWA est généré par `vite-plugin-pwa` à partir de `vite.config.ts`. Il ne faut pas ajouter de second manifest manuel dans `public/`.
+
+## Structure du projet
+
+```text
+bouayad/
+├── public/                 Icônes, image de partage et script de notifications
+├── scripts/                Génération des icônes PWA
+├── src/
+│   ├── components/         Vues et composants de l'interface
+│   ├── data/               Contenus quotidiens et villes marocaines
+│   ├── hooks/              État en ligne et installation PWA
+│   └── utils/              Calendriers, prières, notifications et préférences
+├── index.html              Métadonnées, SEO et écran de chargement
+├── vercel.json             Configuration de production Vercel
+└── vite.config.ts          Vite, Tailwind CSS et configuration PWA
+```
+
+## Patrimoine et licence
+
+Ce projet est une initiative culturelle dédiée à la sauvegarde et à la célébration de la mémoire populaire et spirituelle marocaine. Aucune licence open source n'est jointe au dépôt pour le moment.

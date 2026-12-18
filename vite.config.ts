@@ -11,9 +11,11 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg', 'sw-notifications.js'],
         manifest: {
           id: '/',
+          lang: 'fr',
+          dir: 'ltr',
+          categories: ['utilities', 'lifestyle'],
           name: 'اليومية العصرية لبوعياد - التقويم المغربي',
           short_name: 'اليومية لبوعياد',
           description: "L'authentique calendrier éphéméride marocain traditionnel Bouayad : quadruple calendrier, horaires de prières (GMT+0), sagesses et proverbes marocains.",
@@ -47,6 +49,7 @@ export default defineConfig(() => {
         workbox: {
           importScripts: ['/sw-notifications.js'],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: ['og-image.png'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -86,15 +89,8 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
-    },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
 });
