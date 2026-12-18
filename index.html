@@ -59,6 +59,17 @@
         </div>
       </div>
     </div>
+    <script>
+      // Capture Chrome's install prompt as early as possible. React reads it
+      // from here and only opens the native prompt after a user tap.
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__bouayadDeferredInstallPrompt = event;
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__bouayadDeferredInstallPrompt = null;
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

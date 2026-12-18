@@ -31,7 +31,7 @@ L'Éphéméride Bouayad reproduit l'esprit du calendrier mural effeuillable maro
   - Plusieurs tailles de texte.
   - Favoris, recherche dans les contenus et notifications facultatives.
 - **PWA et hors-ligne**
-  - Installation sur mobile et ordinateur depuis le navigateur.
+  - Installation sur mobile et ordinateur depuis le navigateur, avec notification « Installer sur téléphone » sur mobile, prompt natif Android quand Chrome le propose et instructions Safari sur iPhone. La fermeture masque la notification pendant 7 jours.
   - Cache applicatif Workbox pour continuer à consulter l'éphéméride après un premier chargement, même sans connexion.
   - Préférences et favoris conservés localement dans le navigateur.
 

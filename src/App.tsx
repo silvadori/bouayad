@@ -10,6 +10,7 @@ import { LegalNoticeView } from './components/LegalNoticeView';
 import { FavoritesModal, SavedLeafItem } from './components/FavoritesModal';
 import { SearchModal } from './components/SearchModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { SplashScreen } from './components/SplashScreen';
 import { NotificationSettingsModal } from './components/NotificationSettingsModal';
 import {
@@ -520,6 +521,9 @@ export default function App() {
 
       {/* Offline PWA Connectivity Indicator */}
       <OfflineIndicator />
+
+      {/* Mobile PWA installation notification */}
+      <PWAInstallBanner />
 
       {/* Geolocation City Detection Toast */}
       {cityNotification && (
