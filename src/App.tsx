@@ -490,7 +490,15 @@ export default function App() {
             </div>
 
             <div className="text-[11px] text-stone-500 dark:text-stone-400">
-              © {new Date().getFullYear()} L'Éphéméride Bouayad · جميع الحقوق محفوظة
+              © {new Date().getFullYear()} L'Éphéméride Bouayad · جميع الحقوق محفوظة · Développé par{' '}
+              <a
+                href="https://younesadil.com"
+                target="_blank"
+                rel="noopener"
+                className="hover:underline"
+              >
+                Younes ADIL
+              </a>
             </div>
           </div>
 
