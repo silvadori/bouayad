@@ -22,7 +22,7 @@ import { MapPin } from 'lucide-react';
 import { MoroccanCity, MOROCCAN_CITIES, DEFAULT_CITY, findClosestMoroccanCity } from './data/moroccanCities';
 import { getQuadrupleCalendar } from './utils/calendars';
 import { calculatePrayerTimes, getNextPrayer } from './utils/prayerTimes';
-import { getDailyBouayadContent, BOUAYAD_CONTENT_LIBRARY } from './data/bouayadContent';
+import { getDailyBouayadContent, BOUAYAD_LIBRARY_START } from './data/bouayadContent';
 import {
   FontSizeScale,
   FONT_SIZE_OPTIONS,
@@ -323,9 +323,9 @@ export default function App() {
   };
 
   const handleSelectLibraryItem = (itemIndex: number) => {
-    // Jump to a day corresponding to that item in the library
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + (itemIndex - ((targetDate.getDate() - 1) % BOUAYAD_CONTENT_LIBRARY.length)));
+    // Library index i is the daily page of BOUAYAD_LIBRARY_START + i days
+    const targetDate = new Date(BOUAYAD_LIBRARY_START);
+    targetDate.setDate(targetDate.getDate() + itemIndex);
     setCurrentDate(targetDate);
     setActiveTab('leaf');
   };

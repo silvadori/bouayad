@@ -94,7 +94,10 @@ export function BouayadLeaf({
       `🕌 مواقيت الصلاة في ${currentCity.nameAr} (GMT+0):\n` +
       `الفجر ${prayerTimes.fajr} · الشروق ${prayerTimes.sunrise} · الظهر ${prayerTimes.dohr} · العصر ${prayerTimes.asr} · المغرب ${prayerTimes.maghrib} · العشاء ${prayerTimes.icha}\n` +
       `✨ مثل اليوم: « ${dailyContent.proverb.textDarija} »\n` +
-      `💡 حكمة اليوم: « ${dailyContent.wisdom.textAr} »`;
+      `💡 حكمة اليوم: « ${dailyContent.wisdom.textAr} »` +
+      (dailyContent.dailyFocus
+        ? `\n🌱 نبضة اليوم: ${dailyContent.dailyFocus.titleAr} — ${dailyContent.dailyFocus.actionAr}`
+        : '');
 
     if (navigator.share) {
       try {
@@ -642,7 +645,24 @@ export function BouayadLeaf({
                   </p>
                 </div>
 
-                {/* 3. Moroccan Historical Event */}
+                {/* 3. Daily Focus (نبضة اليوم) */}
+                {dailyContent.dailyFocus && (
+                  <div className="rounded-2xl border border-[#cbb794] dark:border-[#4c3f30] bg-[#faf6ec] dark:bg-[#251f18] p-4 shadow-[0_2px_8px_rgba(160,130,80,0.05)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#ece3d2] dark:border-[#342c22]">
+                      <span className="text-base sm:text-lg font-black text-[#1d1c1a] dark:text-stone-100">
+                        🌱 نبضة اليوم: {dailyContent.dailyFocus.titleAr}
+                      </span>
+                      <span className="text-xs font-bold text-[#8a6522] dark:text-amber-300">
+                        جديد كل يوم
+                      </span>
+                    </div>
+                    <p className="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed font-semibold">
+                      {dailyContent.dailyFocus.actionAr}
+                    </p>
+                  </div>
+                )}
+
+                {/* 4. Moroccan Historical Event */}
                 {dailyContent.historyEvent && (
                   <div className="rounded-2xl border border-[#cbb794] dark:border-[#4c3f30] bg-[#faf6ec] dark:bg-[#251f18] p-4 shadow-[0_2px_8px_rgba(160,130,80,0.05)]">
                     <div className="flex items-center justify-between text-xs sm:text-sm font-bold pb-2 mb-2 border-b border-[#e8dcc6] dark:border-[#383026]">

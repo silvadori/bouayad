@@ -41,6 +41,20 @@ export function SearchModal({
         item.healthTip.titleFr.toLowerCase().includes(q) ||
         item.healthTip.descriptionAr.includes(q);
 
+      const matchesFocus = item.dailyFocus ? (
+        item.dailyFocus.titleAr.includes(q) ||
+        item.dailyFocus.actionAr.includes(q) ||
+        item.dailyFocus.titleFr.toLowerCase().includes(q)
+      ) : false;
+
+      const matchesWisdom =
+        item.wisdom.textAr.includes(q) ||
+        item.wisdom.textFr.toLowerCase().includes(q);
+
+      const matchesHome =
+        item.homeTip.titleAr.includes(q) ||
+        item.homeTip.titleFr.toLowerCase().includes(q);
+
       const matchesHistory = item.historyEvent ? (
         item.historyEvent.titleAr.includes(q) ||
         (item.historyEvent.titleFr ? item.historyEvent.titleFr.toLowerCase().includes(q) : false)
@@ -51,7 +65,7 @@ export function SearchModal({
       if (filterType === 'quran') return matchesQuran;
       if (filterType === 'hadith') return matchesHadith;
 
-      return matchesQuran || matchesHadith || matchesProverb || matchesHealth || matchesHistory;
+      return matchesQuran || matchesHadith || matchesProverb || matchesHealth || matchesFocus || matchesWisdom || matchesHome || matchesHistory;
     });
   }, [query, filterType]);
 

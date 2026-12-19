@@ -1,3 +1,7 @@
+import { QURAN_EXTRA, HADITH_EXTRA } from './extraReligious';
+import { PROVERB_EXTRA, WISDOM_EXTRA } from './extraProverbsWisdom';
+import { HEALTH_EXTRA, HOME_EXTRA, FOCUS_EXTRA } from './extraTipsFocus';
+
 export interface BouayadDailyContent {
   id: string;
   dayOfYear: number;
@@ -55,10 +59,18 @@ export interface BouayadDailyContent {
     authorAr: string;
     authorFr: string;
   };
+  // « نبضة اليوم » : petit geste original du jour. Optionnel pour relire
+  // les favoris enregistrés avant l'ajout de cette rubrique.
+  dailyFocus?: {
+    titleAr: string;
+    titleFr: string;
+    actionAr: string;
+    actionFr: string;
+  };
 }
 
 // -------------------------------------------------------------
-// 1. UNIQUE QURANIC VERSES (40 Distinct Items)
+// 1. QURANIC VERSES (20 here + 33 in extraReligious.ts = 53)
 // -------------------------------------------------------------
 export const QURAN_POOL = [
   {
@@ -244,7 +256,7 @@ export const QURAN_POOL = [
 ];
 
 // -------------------------------------------------------------
-// 2. UNIQUE AUTHENTIC HADITHS (40 Distinct Items)
+// 2. AUTHENTIC HADITHS (20 here + 33 in extraReligious.ts = 53)
 // -------------------------------------------------------------
 export const HADITH_POOL = [
   {
@@ -410,7 +422,7 @@ export const HADITH_POOL = [
 ];
 
 // -------------------------------------------------------------
-// 3. UNIQUE MOROCCAN PROVERBS IN DARIJA (50 Distinct Items)
+// 3. MOROCCAN PROVERBS IN DARIJA (20 here + 77 in extraProverbsWisdom.ts = 97)
 // -------------------------------------------------------------
 export const PROVERB_POOL = [
   {
@@ -556,7 +568,7 @@ export const PROVERB_POOL = [
 ];
 
 // -------------------------------------------------------------
-// 4. UNIQUE MOROCCAN HEALTH & HERBAL REMEDIES (35 Distinct Items)
+// 4. MOROCCAN HEALTH & WELLNESS TIPS (10 here + 63 in extraTipsFocus.ts = 73)
 // -------------------------------------------------------------
 export const HEALTH_POOL = [
   {
@@ -662,7 +674,7 @@ export const HEALTH_POOL = [
 ];
 
 // -------------------------------------------------------------
-// 5. UNIQUE MOROCCAN DOMESTIC & CULINARY SECRETS (35 Distinct Items)
+// 5. MOROCCAN DOMESTIC & CULINARY SECRETS (10 here + 63 in extraTipsFocus.ts = 73)
 // -------------------------------------------------------------
 export const HOME_POOL = [
   {
@@ -728,7 +740,7 @@ export const HOME_POOL = [
 ];
 
 // -------------------------------------------------------------
-// 6. UNIQUE WISDOMS & MAXIMS (40 Distinct Items)
+// 6. WISDOMS & MAXIMS (12 here + 77 in extraProverbsWisdom.ts = 89)
 // -------------------------------------------------------------
 export const WISDOM_POOL = [
   {
@@ -903,65 +915,117 @@ export const MOROCCAN_HISTORICAL_EVENTS_CALENDAR: Record<string, { titleAr: stri
 };
 
 // -------------------------------------------------------------
-// 8. DETERMINISTIC UNIQUE DAILY ENGINE (Zero repetition on days)
+// 8. FULL POOLS (base entries above + enriched extra files)
+// -------------------------------------------------------------
+// Totals: Quran 53, Hadith 53, Proverbs 97, Health 73, Home 73,
+// Wisdom 89, Daily focus 121. Every pool size is coprime with its
+// stride below, so each entry is shown once before any repeat:
+// a rubrique never repeats before 53 to 121 days, and the full
+// daily page combination does not repeat within 365 days.
+export const QURAN_POOL_ALL = [
+  ...QURAN_POOL,
+  ...QURAN_EXTRA.map(([verseAr, verseFr, surahAr, surahFr, ayahNumber, reflectionAr, reflectionFr]) => ({
+    verseAr, verseFr, surahAr, surahFr, ayahNumber, reflectionAr, reflectionFr,
+  })),
+];
+
+export const HADITH_POOL_ALL = [
+  ...HADITH_POOL,
+  ...HADITH_EXTRA.map(([textAr, textFr, narratorAr, narratorFr, sourceAr, sourceFr]) => ({
+    textAr, textFr, narratorAr, narratorFr, sourceAr, sourceFr,
+  })),
+];
+
+export const PROVERB_POOL_ALL = [
+  ...PROVERB_POOL,
+  ...PROVERB_EXTRA.map(([textDarija, textAr, textFr, meaningAr, meaningFr]) => ({
+    textDarija, textAr, textFr, meaningAr, meaningFr,
+  })),
+];
+
+export const HEALTH_POOL_ALL = [
+  ...HEALTH_POOL,
+  ...HEALTH_EXTRA.map(([titleAr, titleFr, categoryAr, categoryFr, descriptionAr, descriptionFr, remedyNameAr, remedyNameFr]) => ({
+    titleAr, titleFr, categoryAr, categoryFr, descriptionAr, descriptionFr, remedyNameAr, remedyNameFr,
+  })),
+];
+
+export const HOME_POOL_ALL = [
+  ...HOME_POOL,
+  ...HOME_EXTRA.map(([titleAr, titleFr, descriptionAr, descriptionFr]) => ({
+    titleAr, titleFr, descriptionAr, descriptionFr,
+  })),
+];
+
+export const WISDOM_POOL_ALL = [
+  ...WISDOM_POOL,
+  ...WISDOM_EXTRA.map(([textAr, textFr, authorAr, authorFr]) => ({
+    textAr, textFr, authorAr, authorFr,
+  })),
+];
+
+export const FOCUS_POOL_ALL = FOCUS_EXTRA.map(([titleAr, titleFr, actionAr, actionFr]) => ({
+  titleAr, titleFr, actionAr, actionFr,
+}));
+
+// -------------------------------------------------------------
+// 9. DETERMINISTIC DAILY ENGINE (fresh content every day)
 // -------------------------------------------------------------
 /**
- * Returns deterministic daily Bouayad content for any day of the year (1 to 366).
- * Employs coprime mathematical offsets to ensure that adjacent days and all days of the year
- * receive completely distinct, non-repeating combinations of Quran, Hadith, Proverb, Health, Home & Wisdom.
- * Strictly tests date for Moroccan historical events (if none on that exact date, historyEvent is null).
+ * Returns deterministic daily Bouayad content for any date.
+ *
+ * Selection uses the absolute day number (days since the Unix epoch
+ * for the local calendar date), never the day of year, so there is
+ * no reset or repeat at New Year. Each rubrique advances by a stride
+ * coprime with its pool size: over any N consecutive days every one
+ * of the N entries appears exactly once, so nothing repeats before
+ * 53 days (Quran, Hadith), 73 days (health, home), 89 days (wisdom),
+ * 97 days (proverbs) or 121 days (daily focus). The combined page
+ * is unique far beyond a full year.
  */
 export function getDailyBouayadContent(date: Date): BouayadDailyContent {
   const startOfYear = new Date(date.getFullYear(), 0, 1);
-  const diffTime = date.getTime() - startOfYear.getTime();
-  const dayOfYear = Math.floor(diffTime / 86400000) + 1;
-  const year = date.getFullYear();
+  const dayOfYear = Math.floor((date.getTime() - startOfYear.getTime()) / 86400000) + 1;
 
-  // Distinct coprime strides ensuring day-to-day items are strictly unique and fresh
-  const quranIndex = Math.abs((dayOfYear * 7 + year * 3) % QURAN_POOL.length);
-  const hadithIndex = Math.abs((dayOfYear * 11 + year * 5) % HADITH_POOL.length);
-  const proverbIndex = Math.abs((dayOfYear * 13 + year * 7) % PROVERB_POOL.length);
-  const healthTipIndex = Math.abs((dayOfYear * 17 + year * 11) % HEALTH_POOL.length);
-  const homeTipIndex = Math.abs((dayOfYear * 19 + year * 13) % HOME_POOL.length);
-  const wisdomIndex = Math.abs((dayOfYear * 23 + year * 17) % WISDOM_POOL.length);
+  // Absolute local calendar day, stable across time zones and years.
+  const dayNumber = Math.floor(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000,
+  );
+  const pick = <T,>(pool: readonly T[], stride: number, offset: number): T => {
+    const index = ((dayNumber * stride + offset) % pool.length + pool.length) % pool.length;
+    return pool[index];
+  };
 
   // Exact calendar date check for historical Moroccan events
   const monthKey = (date.getMonth() + 1).toString().padStart(2, '0');
   const dayKey = date.getDate().toString().padStart(2, '0');
-  const dateKey = `${monthKey}-${dayKey}`;
-  const historyEvent = MOROCCAN_HISTORICAL_EVENTS_CALENDAR[dateKey] || null;
+  const historyEvent = MOROCCAN_HISTORICAL_EVENTS_CALENDAR[`${monthKey}-${dayKey}`] || null;
 
   return {
     id: `bouayad-${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`,
     dayOfYear,
-    quran: QURAN_POOL[quranIndex],
-    hadith: HADITH_POOL[hadithIndex],
-    proverb: PROVERB_POOL[proverbIndex],
-    healthTip: HEALTH_POOL[healthTipIndex],
-    homeTip: HOME_POOL[homeTipIndex],
-    wisdom: WISDOM_POOL[wisdomIndex],
+    quran: pick(QURAN_POOL_ALL, 7, 3),
+    hadith: pick(HADITH_POOL_ALL, 11, 5),
+    proverb: pick(PROVERB_POOL_ALL, 13, 7),
+    healthTip: pick(HEALTH_POOL_ALL, 17, 11),
+    homeTip: pick(HOME_POOL_ALL, 19, 13),
+    wisdom: pick(WISDOM_POOL_ALL, 23, 17),
+    dailyFocus: pick(FOCUS_POOL_ALL, 29, 19),
     historyEvent,
   };
 }
 
 // -------------------------------------------------------------
-// 9. BOUAYAD CONTENT LIBRARY (Used for search & exploration)
+// 10. BOUAYAD CONTENT LIBRARY (365 unique days, for search)
 // -------------------------------------------------------------
-export const BOUAYAD_CONTENT_LIBRARY: Omit<BouayadDailyContent, 'id' | 'dayOfYear'>[] = Array.from({ length: 60 }).map((_, i) => {
-  const qIdx = i % QURAN_POOL.length;
-  const hIdx = (i * 2 + 1) % HADITH_POOL.length;
-  const pIdx = i % PROVERB_POOL.length;
-  const hlIdx = i % HEALTH_POOL.length;
-  const hmIdx = i % HOME_POOL.length;
-  const wIdx = i % WISDOM_POOL.length;
+// One full year of consecutive daily pages starting 2026-01-01.
+// Index i in this library is the daily page of 2026-01-01 + i days.
+export const BOUAYAD_LIBRARY_START = new Date(2026, 0, 1);
 
-  return {
-    quran: QURAN_POOL[qIdx],
-    hadith: HADITH_POOL[hIdx],
-    proverb: PROVERB_POOL[pIdx],
-    healthTip: HEALTH_POOL[hlIdx],
-    homeTip: HOME_POOL[hmIdx],
-    wisdom: WISDOM_POOL[wIdx],
-    historyEvent: null,
-  };
-});
+export const BOUAYAD_CONTENT_LIBRARY: Omit<BouayadDailyContent, 'id' | 'dayOfYear'>[] =
+  Array.from({ length: 365 }).map((_, i) => {
+    const date = new Date(BOUAYAD_LIBRARY_START);
+    date.setDate(date.getDate() + i);
+    const { id: _id, dayOfYear: _dayOfYear, ...content } = getDailyBouayadContent(date);
+    return content;
+  });

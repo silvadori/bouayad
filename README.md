@@ -17,7 +17,8 @@ L'Éphéméride Bouayad reproduit l'esprit du calendrier mural effeuillable maro
   - Calendrier amazigh et célébration de Yennayer.
 - **Feuillet quotidien recto et verso**
   - Verset, hadith, proverbe marocain en darija et explication.
-  - Remède traditionnel, astuce domestique, événement historique, phase lunaire et sagesse du jour.
+  - Remède traditionnel, astuce domestique, « نبضة اليوم » (petit geste du jour), événement historique, phase lunaire et sagesse du jour.
+  - Contenu nouveau chaque jour, sans répétition courte : 53 versets, 53 hadiths, 97 proverbes, 73 conseils santé, 73 astuces maison, 89 sagesses et 121 gestes du jour, sélectionnés par jour absolu. Aucune rubrique ne se répète avant 53 à 121 jours et la page quotidienne complète est unique sur 365 jours.
   - Navigation par date et animation d'effeuillage.
 - **Horaires de prière au Maroc**
   - Calcul local selon les paramètres marocains utilisés par l'application, Fajr à 19 degrés et Icha à 17 degrés.
